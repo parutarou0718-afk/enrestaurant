@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="ja">
 <head>
 <meta charset="UTF-8">
@@ -127,7 +127,7 @@
   footer a{color:var(--gold-soft)}
   .foot-links{margin:14px 0;display:flex;gap:18px;justify-content:center;flex-wrap:wrap;font-size:14px}
   .demo-badge{display:inline-block;background:#fff3cd;border:1px solid var(--gold);color:#7a5b12;border-radius:8px;padding:2px 10px;font-size:12px;margin-left:8px;vertical-align:middle}
-</style>
+#reserveForm button:disabled{opacity:.55;cursor:default} .f-grid>*{min-width:0} @media(max-width:420px){#reserveForm{padding:16px 10px}}</style>
 </head>
 <body>
 
@@ -282,19 +282,13 @@
   <div class="wrap">
     <div class="sec-head">
       <div class="en">Reservation</div>
-      <h2><span data-i18n="res_h">ご予約フォーム</span><span class="demo-badge" data-i18n="demo_badge">サンプル表示</span></h2>
+      <h2><span data-i18n="res_h">ご予約フォーム</span></h2>
       <div class="rule"></div>
     </div>
     <p class="lead" style="margin-bottom:26px" data-i18n="res_lead">フォームは「リクエスト予約」です。送信後、店舗からの電話またはメールでのご連絡をもって予約確定となります。お急ぎの場合はお電話（06-4950-9995）が確実です。</p>
 
-    <!--
-      フォーム送信先の設定ポイント:
-      正式運用では action を Formspree 等のエンドポイントに差し替える。
-      例) <form action="https://formspree.io/f/xxxxxxxx" method="POST">
-      差し替え後、このデモ用スクリプトの preventDefault を外すこと。
-      手順の詳細は「フォームシステム導入ガイド」参照。
-    -->
-    <form class="form-card" id="reserveForm" action="https://formspree.io/f/XXXXXXX" method="POST">
+
+    <form class="form-card" id="reserveForm" action="/api/reservation" method="POST">
       <div class="f-grid">
         <div>
           <label class="flabel" for="f-name"><span data-i18n="f_name">お名前</span> <span class="req">*</span></label>
@@ -342,13 +336,9 @@
       </div>
       <p class="note" style="margin:14px 0" data-i18n="res_note">営業時間・キャンセル条件は店舗へお問い合わせください。</p>
       <div style="text-align:center">
-        <p class="note" data-i18n="form_unavailable">フォームは準備中です。お電話でお問い合わせください。</p><button class="btn" type="submit" disabled style="min-width:240px;opacity:.5" data-i18n="f_submit">予約リクエストを送る</button>
+        <p id="privacy" class="note"></p><div id="challenge" style="margin:16px auto;max-width:320px"></div><button class="btn" type="submit" disabled style="max-width:100%" data-i18n="f_submit">予約リクエストを送る</button>
       </div>
-      <div class="confirm-box" id="confirmBox">
-        <h3 data-i18n="cf_h">（デモ）リクエスト内容の確認</h3>
-        <dl id="confirmList"></dl>
-        <p class="note" style="margin-top:10px" data-i18n="cf_note">これはサンプル表示です。正式版では、この内容が店舗のメールに届きます。</p>
-      </div>
+      <p role="status" id="feedback" style="text-align:center;color:var(--red);margin-top:16px"></p><p style="text-align:center"><a href="tel:+81649509995">06-4950-9995</a></p>
     </form>
   </div>
 </section>
@@ -369,7 +359,7 @@
 <script>
 /* ================= i18n ================= */
 const T = {
-  zh: { nav_recruit:"招聘信息", form_unavailable:"表单正在准备中，请致电咨询。", video_title:"视频中的縁", video_intro:"通过视频了解我们的餐厅与美食。",
+  zh: { nav_recruit:"招聘信息", video_title:"视频中的縁", video_intro:"通过视频了解我们的餐厅与美食。",
     brand_sub:"中华餐厅 ・ 道顿堀", nav_reserve:"预约",
     hero_kicker:"道顿堀 ・ 难波", hero_title:"缘（EN）中华餐厅",
     hero_sub:"藏在道顿堀地下的老上海风情。由来自上海、来日42年的店主，为您呈上地道的中国南北佳肴。",
@@ -398,16 +388,15 @@ const T = {
     t_access_h:"交通", t_access:"大阪地铁难波站 15B 出口步行约1分钟（松竹座对面，章鱼烧「くくる」隔壁大楼地下一层）",
     t_tel_h:"电话", t_seats_h:"座位", t_seats:"50席（圆桌・沙发席／桌席包间 〜8位）",
     t_pay_h:"支付", t_pay:"信用卡（VISA / Master / AMEX / Diners / JCB）、电子货币、PayPay、支付宝、微信支付",
-    res_h:"预约表单", demo_badge:"样例展示",
+    res_h:"预约表单",
     res_lead:"本表单为「预约申请」。提交后，店铺会通过电话或邮件与您确认，收到确认才算预约成功。着急时请直接打电话（06-4950-9995）更稳妥。",
     f_name:"姓名", f_tel:"电话号码", f_email:"邮箱", f_date:"到店日期", f_time:"到店时间", f_guests:"人数", f_course:"套餐",
     c_seat:"只订座位", c_3500:"3,500日元套餐", c_5000:"5,000日元套餐", c_7500:"7,500日元套餐", c_consult:"咨询宴会・包场",
     f_req:"特殊需求・过敏等", res_note:"营业时间和取消条件请向店铺确认。",
     f_submit:"提交预约申请",
-    cf_h:"（演示）申请内容确认", cf_note:"这是样例展示。正式版中，这些内容会发送到店铺邮箱。",
     foot_tabelog:"Tabelog 食べログ"
   },
-  en: { nav_recruit:"Careers", form_unavailable:"The form is being prepared. Please call us instead.", video_title:"Discover EN", video_intro:"Explore our restaurant and dishes on video.",
+  en: { nav_recruit:"Careers", video_title:"Discover EN", video_intro:"Explore our restaurant and dishes on video.",
     brand_sub:"Chinese Dining ・ Dotonbori", nav_reserve:"Reserve",
     hero_kicker:"Dotonbori ・ Namba", hero_title:"EN Chinese Dining",
     hero_sub:"An Old-Shanghai hideaway beneath Dotonbori. Authentic Chinese regional cuisine by a Shanghai-born owner who has called Japan home for 42 years.",
@@ -436,13 +425,12 @@ const T = {
     t_access_h:"Access", t_access:"1 min walk from Exit 15B, Namba Station (Osaka Metro) — B1F of the building next to Takoya Dotonbori Kukuru, opposite the Shochikuza theatre",
     t_tel_h:"Phone", t_seats_h:"Seats", t_seats:"50 seats (round tables & sofas / private room for up to 8)",
     t_pay_h:"Payment", t_pay:"Credit cards (VISA / Master / AMEX / Diners / JCB), e-money, PayPay, Alipay, WeChat Pay",
-    res_h:"Reservation Form", demo_badge:"Sample",
+    res_h:"Reservation Form",
     res_lead:"This form sends a reservation request. Your booking is confirmed once the restaurant contacts you by phone or email. If you are in a hurry, please call 06-4950-9995.",
     f_name:"Name", f_tel:"Phone", f_email:"Email", f_date:"Date", f_time:"Time", f_guests:"Guests", f_course:"Course",
     c_seat:"Seat only", c_3500:"¥3,500 course", c_5000:"¥5,000 course", c_7500:"¥7,500 course", c_consult:"Banquet / private hire enquiry",
     f_req:"Requests / allergies", res_note:"Please contact the restaurant about opening hours and cancellation terms.",
     f_submit:"Send reservation request",
-    cf_h:"(Demo) Your request", cf_note:"This is a sample view. On the live site, these details are emailed to the restaurant.",
     foot_tabelog:"Tabelog"
   }
 };
@@ -474,14 +462,8 @@ VIDEO_IDS.filter(id => /^[A-Za-z0-9_-]{11}$/.test(id)).slice(0,3).forEach(id => 
   button.addEventListener('click',()=>{const frame=document.createElement('iframe'); frame.src='https://www.youtube-nocookie.com/embed/'+id+'?autoplay=1'; frame.title='YouTube video'; frame.allow='autoplay; encrypted-media; picture-in-picture'; frame.allowFullscreen=true; frame.style.cssText='width:100%;aspect-ratio:16/9;border:0'; button.replaceWith(frame)}); videoList.append(button);
 });
 if(videoList.children.length) document.getElementById('videos').hidden=false;
-// TODO: Replace the Formspree endpoint, verify delivery, then enable the submit button.
-/* ================= reservation form ================= */
-const reservationForm=document.getElementById('reserveForm');
-reservationForm.addEventListener('submit', e => {
-  if (reservationForm.action.includes('XXXXXXX')) { e.preventDefault(); }
-});
-const dateInput=document.getElementById('f-date');
-const today=new Date(); dateInput.min=[today.getFullYear(),String(today.getMonth()+1).padStart(2,'0'),String(today.getDate()).padStart(2,'0')].join('-');
 </script>
+<script src="reservation.js" defer></script>
 </body>
 </html>
+

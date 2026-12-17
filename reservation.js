@@ -13,7 +13,16 @@ function display(){
  document.querySelector('#feedback').textContent=state===8?c[7]+' '+c[8]:c[state]||'';
  button.disabled=busy||locked||!token;
 }
+let apiLoaded=false;
+function unavailable(){
+ if(busy||locked)return;
+ token='';state=1;display();
+}
 function render(){
+ if(!apiLoaded||busy||locked)return;
+ try{ mountWidget(); }catch{ unavailable(); }
+}
+function mountWidget(){
  if(!site||busy||locked)return;
  if(widget!==undefined)turnstile.remove(widget);
  token='';state=2;display();
@@ -22,7 +31,7 @@ function render(){
  'expired-callback':()=>{token='';if(!busy&&!locked)state=2;display()},
  'error-callback':()=>{token='';if(!busy&&!locked)state=1;display();return true}});
 }
-new MutationObserver(()=>{display();if(window.turnstile)render()}).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
+new MutationObserver(()=>{display();render()}).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
 for(const [k,n] of Object.entries({name:80,tel:30,email:254,requests:1000}))form.elements.namedItem(k).maxLength=n;
 form.elements.tel.pattern='[+]?[0-9 \\(\\)\\-]{7,30}';
 form.elements.date.min=new Date(Date.now()+32400000).toISOString().slice(0,10);
@@ -49,8 +58,15 @@ fetch('/api/reservation',{cache:'no-store'}).then(r=>r.json()).then(config=>{
  if(!config.site)return;
  site=config.site;
  const script=document.createElement('script');
- script.src='https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit';
- script.onload=()=>turnstile.ready(render);
+ const timeout=setTimeout(unavailable,15000);
+ window.onReservationTurnstileLoad=()=>{
+  clearTimeout(timeout);
+  if(apiLoaded)return;
+  apiLoaded=true;
+  render();
+ };
+ script.onerror=()=>{clearTimeout(timeout);unavailable()};
+ script.src='https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit&onload=onReservationTurnstileLoad';
  document.head.append(script);
 }).catch(()=>display());
 })();

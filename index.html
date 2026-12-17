@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta property="og:title" content="縁（EN）中華ダイニング | 道頓堀"><meta property="og:description" content="大阪・道頓堀の中華ダイニング。"><meta property="og:type" content="website">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>縁（EN）中華ダイニング｜道頓堀・なんばの本格中華・上海料理</title>
+<meta name="description" content="大阪・道頓堀の本格中華レストラン「縁（EN）」。上海出身・来日42年のオーナーが営む、オールド上海の趣が漂う隠れ家。上海・広東・四川の中国南北料理、宴会コース3,500円〜、個室あり。なんば駅徒歩約2分。">
+<!--
+  ============================================================
+  縁（EN）中華ダイニング 公式サイト（サンプル版）
+  ------------------------------------------------------------
+  TODO（正式版の前に店舗確認が必要な項目）:
+  1. 営業時間: 本サンプルは食べログ/ホットペッパー/Instagram の現行表記
+     「15:30〜23:30（L.O.23:00）・水曜定休、ランチは前日までの予約制」に統一。
+     ※ ぐるなび系公式ページ(owst)には旧時間（12:00〜14:00 / 17:00〜23:00）が残っているため要統一。
+  2. 席数: Instagram/ホットペッパーの「50席」を採用（食べログは54席表記）。
+  3. コース価格: 3,500円 / 5,000円 / 7,500円（ホットペッパー掲載、税込）。
+  4. 予約フォーム: 下記 <form> の action が差し替えポイント。
+     手順は別紙「フォームシステム導入ガイド」を参照。
+  ============================================================
+-->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Restaurant",
+  "name": "縁（EN）中華ダイニング",
+  "servesCuisine": ["中華料理", "上海料理", "広東料理", "四川料理"],
+  "telephone": "+81-6-4950-9995",
+  "priceRange": "¥¥",
+  "address": {
+    "@type": "PostalAddress",
+    "postalCode": "542-0071",
+    "addressCountry": "JP",
+    "addressRegion": "大阪府",
+    "addressLocality": "大阪市中央区",
+    "streetAddress": "道頓堀1-10-5 白亜ビル B1F"
+  },
+  "acceptsReservations": "True",
+  "sameAs": [
+    "https://www.instagram.com/en.chinese.osaka",
+    "https://tabelog.com/osaka/A2701/A270202/27146844/"
+  ]
+}
+</script>
+<style>
+  :root{
+    --red:#7a1f1f; --red-dark:#5c1515; --gold:#c9a227; --gold-soft:#e8d9a8;
+    --cream:#faf6ef; --ink:#2b2320; --muted:#7d7268; --line:#e3d9c8;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{font-family:"Hiragino Kaku Gothic ProN","Hiragino Sans","Noto Sans SC","Yu Gothic",sans-serif;color:var(--ink);background:var(--cream);line-height:1.75;font-size:16px}
+  h1,h2,h3,.serif{font-family:"Hiragino Mincho ProN","Yu Mincho","Noto Serif SC","Songti SC",serif}
+  img{max-width:100%;display:block}
+  a{color:var(--red)}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+  [hidden]{display:none!important}
+  @media(max-width:600px){.header-in{flex-wrap:wrap}.header-actions{flex-wrap:wrap;justify-content:flex-end}.header-actions .btn{padding:6px 10px;font-size:12px}}
+  /* header */
+  header{position:sticky;top:0;z-index:50;background:rgba(43,25,20,.96);color:#f5ead6;backdrop-filter:blur(4px)}
+  .header-in{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 20px;max-width:1080px;margin:0 auto}
+  .brand{font-family:"Hiragino Mincho ProN","Yu Mincho","Noto Serif SC",serif;font-size:20px;letter-spacing:.12em;color:#f5ead6;text-decoration:none;white-space:nowrap}
+  .brand small{display:block;font-size:10px;letter-spacing:.28em;color:var(--gold-soft);font-family:inherit}
+  .header-actions{display:flex;align-items:center;gap:8px}
+  .lang-btns{display:flex;border:1px solid #8a6d4f;border-radius:999px;overflow:hidden}
+  .lang-btns button{background:transparent;border:0;color:#e8d9a8;padding:5px 11px;font-size:13px;cursor:pointer}
+  .lang-btns button.active{background:var(--gold);color:#2b190f;font-weight:700}
+  .btn{display:inline-block;background:var(--red);color:#fff;text-decoration:none;padding:10px 22px;border-radius:999px;font-weight:700;letter-spacing:.06em;border:0;cursor:pointer;font-size:15px}
+  .btn:hover{background:var(--red-dark)}
+  .btn.gold{background:var(--gold);color:#2b190f}
+  .btn.ghost{background:transparent;border:1.5px solid var(--gold);color:var(--gold-soft)}
+  .btn.small{padding:7px 16px;font-size:13px}
+  /* hero */
+  .hero{position:relative;color:#fff;text-align:center}
+  .hero img.hero-bg{width:100%;height:520px;object-fit:cover;filter:brightness(.62)}
+  .hero-text{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;align-items:center;padding:20px}
+  .hero .kicker{letter-spacing:.4em;font-size:13px;color:var(--gold-soft);margin-bottom:14px}
+  .hero h1{font-size:clamp(34px,6vw,58px);letter-spacing:.18em;font-weight:600;text-shadow:0 2px 18px rgba(0,0,0,.5)}
+  .hero .sub{margin-top:14px;font-size:clamp(15px,2.4vw,19px);max-width:640px;text-shadow:0 1px 10px rgba(0,0,0,.6)}
+  .hero .cta{margin-top:26px;display:flex;gap:12px;flex-wrap:wrap;justify-content:center}
+  .chips{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-top:22px}
+  .chip{background:rgba(0,0,0,.45);border:1px solid rgba(232,217,168,.65);color:#f5ead6;border-radius:999px;padding:4px 14px;font-size:13px}
+  /* sections */
+  section{padding:64px 0}
+  section.alt{background:#f3ecdd}
+  .sec-head{text-align:center;margin-bottom:36px}
+  .sec-head .en{letter-spacing:.35em;font-size:12px;color:var(--gold);text-transform:uppercase}
+  .sec-head h2{font-size:clamp(24px,4vw,32px);letter-spacing:.1em;margin-top:6px}
+  .sec-head .rule{width:56px;height:2px;background:var(--red);margin:14px auto 0}
+  .lead{max-width:760px;margin:0 auto;text-align:center}
+  .grid{display:grid;gap:22px}
+  .grid.c3{grid-template-columns:repeat(3,1fr)}
+  .grid.c2{grid-template-columns:repeat(2,1fr)}
+  @media(max-width:820px){.grid.c3,.grid.c2{grid-template-columns:1fr}}
+  .card{background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden;box-shadow:0 4px 18px rgba(90,60,30,.06)}
+  .card img{height:210px;width:100%;object-fit:cover}
+  .card .pad{padding:20px 22px 24px}
+  .card h3{font-size:19px;letter-spacing:.05em;margin-bottom:6px}
+  .price{color:var(--red);font-weight:700;font-size:20px}
+  .price small{font-size:12px;color:var(--muted);font-weight:400}
+  .split{display:grid;grid-template-columns:1fr 1fr;gap:34px;align-items:center}
+  @media(max-width:820px){.split{grid-template-columns:1fr}}
+  .split img{border-radius:14px;height:100%;max-height:420px;width:100%;object-fit:cover}
+  .note{font-size:13px;color:var(--muted)}
+  /* info table */
+  .info-table{width:100%;border-collapse:collapse;background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden}
+  .info-table th,.info-table td{padding:14px 18px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top;font-size:15px}
+  .info-table th{width:150px;background:#f7f1e3;font-weight:700;letter-spacing:.05em;white-space:nowrap}
+  .info-table tr:last-child th,.info-table tr:last-child td{border-bottom:0}
+  @media(max-width:600px){.info-table th{width:104px;white-space:normal}}
+  /* form */
+  .form-card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:28px;box-shadow:0 6px 24px rgba(90,60,30,.08)}
+  .f-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  @media(max-width:640px){.f-grid{grid-template-columns:1fr}}
+  label.flabel{display:block;font-size:13px;font-weight:700;margin-bottom:6px;letter-spacing:.04em}
+  label.flabel .req{color:var(--red)}
+  input,select,textarea{width:100%;padding:11px 12px;border:1px solid #cfc2ab;border-radius:9px;font-size:15px;background:#fffdf8;font-family:inherit}
+  textarea{min-height:88px;resize:vertical}
+  .full{grid-column:1/-1}
+  .confirm-box{display:none;margin-top:20px;border:1.5px solid var(--gold);background:#fdf8ea;border-radius:12px;padding:18px 20px}
+  .confirm-box h3{color:var(--red);margin-bottom:8px;font-size:17px}
+  .confirm-box dl{display:grid;grid-template-columns:110px 1fr;gap:4px 12px;font-size:14px}
+  .confirm-box dt{font-weight:700;color:var(--muted)}
+  footer{background:#2b1914;color:#d9c9ae;padding:44px 0 30px;text-align:center}
+  footer .fname{font-family:"Hiragino Mincho ProN","Yu Mincho",serif;font-size:22px;letter-spacing:.15em;color:#f5ead6}
+  footer a{color:var(--gold-soft)}
+  .foot-links{margin:14px 0;display:flex;gap:18px;justify-content:center;flex-wrap:wrap;font-size:14px}
+  .demo-badge{display:inline-block;background:#fff3cd;border:1px solid var(--gold);color:#7a5b12;border-radius:8px;padding:2px 10px;font-size:12px;margin-left:8px;vertical-align:middle}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-in">
+    <a class="brand" href="#top">縁 <span style="color:var(--gold)">EN</span><small data-i18n="brand_sub">中華ダイニング ・ 道頓堀</small></a>
+    <div class="header-actions">
+      <div class="lang-btns" role="group" aria-label="Language">
+        <button type="button" data-lang="ja" class="active">日本語</button>
+        <button type="button" data-lang="zh">中文</button>
+        <button type="button" data-lang="en">EN</button>
+      </div>
+      <a class="btn small ghost" href="recruit.html" data-i18n="nav_recruit">採用情報</a><a class="btn small gold" href="#reserve" data-i18n="nav_reserve">ご予約</a>
+    </div>
+  </div>
+</header>
+
+<!-- HERO -->
+<div class="hero" id="top">
+  <img class="hero-bg" src="img/hero.jpg" alt="縁 店内">
+  <div class="hero-text">
+    <div class="kicker" data-i18n="hero_kicker">道頓堀 ・ なんば</div>
+    <h1 data-i18n="hero_title">縁（EN）中華ダイニング</h1>
+    <p class="sub" data-i18n="hero_sub">道頓堀の地下に広がる、オールド上海の隠れ家。上海出身・来日42年のオーナーが贈る、本格中国南北料理。</p>
+    <div class="cta">
+      <a class="btn gold" href="#reserve" data-i18n="hero_btn_reserve">予約する</a>
+      <a class="btn ghost" href="tel:+81649509995" data-i18n="hero_btn_tel">電話 06-4950-9995</a>
+    </div>
+    <div class="chips">
+      <span class="chip" data-i18n="chip_access">なんば駅 徒歩約2分</span>
+      <span class="chip" data-i18n="chip_seats">50席・個室あり</span>
+      <span class="chip" data-i18n="chip_course">宴会コース 3,500円〜</span>
+      <span class="chip" data-i18n="chip_lang">中文・English メニュー対応</span>
+    </div>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<section>
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="en">About</div>
+      <h2 data-i18n="about_h">海を越えた「縁」</h2>
+      <div class="rule"></div>
+    </div>
+    <div class="split">
+      <img src="img/interior-sofa.jpg" alt="縁 店内 ソファー席">
+      <div>
+        <p data-i18n="about_p1">大阪松竹座の目の前、白亜ビル地下1階。レンガのアーチをくぐり階段を降りると、ジャズが流れ、古き良き上海の香りが漂う大人の空間が広がります。</p>
+        <p style="margin-top:14px" data-i18n="about_p2">オーナーは上海出身、来日42年の彭飛。本場のシェフが腕をふるう上海料理を中心に、広東・四川など中国各地の味を、新鮮な素材でリーズナブルに。店内は全50席、8名様までのテーブル個室もご用意しています。</p>
+        <p style="margin-top:14px" data-i18n="about_p3">英語・中国語（簡体字・繁体字）のメニューと、中国語を話せるスタッフがおりますので、海外からのお客様も安心してお越しください。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MENU -->
+<section class="alt">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="en">Menu</div>
+      <h2 data-i18n="menu_h">コースとおすすめ</h2>
+      <div class="rule"></div>
+    </div>
+    <div class="grid c3">
+      <div class="card">
+        <img src="img/course.jpg" alt="コース料理">
+        <div class="pad">
+          <h3 data-i18n="course1_h">お手頃コース</h3>
+          <div class="price">¥3,500 <small data-i18n="tax_in">（税込）</small></div>
+          <p class="note" style="color:var(--ink);font-size:14px;margin-top:6px" data-i18n="course1_p">前菜3種盛合わせ、豚スペアリブのスープ、シェフ自慢の海老料理、酢豚、上海風スペアリブ、寧波風ゴマ団子まで。ボリューム満点、宴会に最適な一番人気のコースです。</p>
+        </div>
+      </div>
+      <div class="card">
+        <img src="img/yodare.jpg" alt="よだれ鶏">
+        <div class="pad">
+          <h3 data-i18n="course2_h">贅沢フルコース</h3>
+          <div class="price">¥5,000 <small data-i18n="tax_in2">（税込）</small></div>
+          <p class="note" style="color:var(--ink);font-size:14px;margin-top:6px" data-i18n="course2_p">上海押し湯葉結びと豚の角煮、滋養スープ、海老と白菜の煮込み、広東風土鍋牛バラ肉、広東飲茶まで味わう豪華なフルコース。</p>
+        </div>
+      </div>
+      <div class="card">
+        <img src="img/mapo.jpg" alt="麻婆豆腐">
+        <div class="pad">
+          <h3 data-i18n="ala_h">アラカルト人気</h3>
+          <div class="price" style="font-size:16px" data-i18n="ala_price">よだれ鶏 ¥1,180 ／ 麻婆豆腐 ¥980</div>
+          <p class="note" style="color:var(--ink);font-size:14px;margin-top:6px" data-i18n="ala_p">手作り点心や広東飲茶も充実。クルミ饅頭（一籠二個 ¥1,000）などのデザート点心まで、単品でもコースでもお楽しみいただけます。</p>
+        </div>
+      </div>
+    </div>
+    <p class="note" style="text-align:center;margin-top:18px" data-i18n="menu_note">※ 7,500円コースもございます。価格はすべて税込。メニュー内容は季節により変わります。</p>
+  </div>
+</section>
+
+<!-- TODO: Set actual YouTube IDs in VIDEO_IDS to enable this section. -->
+<section id="videos" class="alt" hidden><div class="wrap"><div class="sec-head"><div class="en">Movies</div><h2 data-i18n="video_title">動画で見る縁</h2><div class="rule"></div></div><p class="lead" data-i18n="video_intro">店内や料理の魅力を動画でご紹介します。</p><div class="grid c3" id="videoList" style="margin-top:24px"></div></div></section>
+<!-- EVENTS -->
+<section>
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="en">Events</div>
+      <h2 data-i18n="event_h">食と文化のサロン</h2>
+      <div class="rule"></div>
+    </div>
+    <p class="lead" data-i18n="event_p">縁は「食べるだけ」の店ではありません。中国酒・黄酒のペアリング会、オーナー彭飛のミニ講演会＆料理講習会、音楽ディナーショーなど、食と文化を楽しむイベントを定期的に開いています。開催情報は Instagram でお知らせします。</p>
+    <div style="text-align:center;margin-top:24px">
+      <a class="btn" href="https://www.instagram.com/en.chinese.osaka" target="_blank" rel="noopener" data-i18n="event_btn">Instagram を見る</a>
+    </div>
+  </div>
+</section>
+
+<!-- SPACE -->
+<section class="alt">
+  <div class="wrap">
+    <div class="split">
+      <div>
+        <div class="sec-head" style="text-align:left;margin-bottom:18px">
+          <div class="en" style="text-align:left">Space</div>
+          <h2 data-i18n="space_h">宴会・貸切のご相談</h2>
+          <div class="rule" style="margin:14px 0 0"></div>
+        </div>
+        <p data-i18n="space_p">円卓・ソファー席など多様なお席で、ご家族の集まりから会社の宴会、歓送迎会まで。8名様までのテーブル個室（カーテン仕切り）もございます。大人数のご相談は、ご予約フォームまたはお電話でお気軽にどうぞ。</p>
+        <p class="note" style="margin-top:10px" data-i18n="space_note">全席禁煙／無料Wi-Fi／お子様連れ歓迎</p>
+      </div>
+      <img src="img/room.jpg" alt="縁 円卓席">
+    </div>
+  </div>
+</section>
+
+<!-- INFO -->
+<section>
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="en">Information</div>
+      <h2 data-i18n="info_h">店舗情報・アクセス</h2>
+      <div class="rule"></div>
+    </div>
+    <table class="info-table">
+      <tr><th data-i18n="t_name_h">店名</th><td data-i18n="t_name">縁（EN）中華ダイニング</td></tr>
+      <tr><th data-i18n="t_hours_h">営業時間</th><td data-i18n="t_hours">営業時間はお電話または店舗ページでご確認ください。</td></tr>
+      <tr><th data-i18n="t_addr_h">住所</th><td>〒542-0071 大阪府大阪市中央区道頓堀1-10-5 白亜ビル B1F<br><a href="https://maps.google.com/maps?q=%E3%80%92542-0071+%E5%A4%A7%E9%98%AA%E5%BA%9C%E5%A4%A7%E9%98%AA%E5%B8%82%E4%B8%AD%E5%A4%AE%E5%8C%BA%E9%81%93%E9%A0%93%E5%A0%80%EF%BC%91%E4%B8%81%E7%9B%AE%EF%BC%91%EF%BC%90%E2%88%92%EF%BC%95+%E7%99%BD%E4%BA%9C%E3%83%93%E3%83%AB+B1F+%E7%B8%81+En" target="_blank" rel="noopener" data-i18n="t_map">Google マップで見る</a></td></tr>
+      <tr><th data-i18n="t_access_h">アクセス</th><td data-i18n="t_access">大阪メトロ なんば駅 15B出口より徒歩約1分（松竹座向かい、たこ家道頓堀くくる隣のビル地下1階）</td></tr>
+      <tr><th data-i18n="t_tel_h">電話</th><td><a href="tel:+81649509995">06-4950-9995</a></td></tr>
+      <tr><th data-i18n="t_seats_h">席数</th><td data-i18n="t_seats">50席（円卓・ソファー席／テーブル個室 〜8名様）</td></tr>
+      <tr><th data-i18n="t_pay_h">お支払い</th><td data-i18n="t_pay">クレジットカード（VISA / Master / AMEX / Diners / JCB）、電子マネー、PayPay、Alipay、WeChat Pay</td></tr>
+    </table>
+  </div>
+</section>
+
+<!-- RESERVE -->
+<section class="alt" id="reserve">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="en">Reservation</div>
+      <h2><span data-i18n="res_h">ご予約フォーム</span><span class="demo-badge" data-i18n="demo_badge">サンプル表示</span></h2>
+      <div class="rule"></div>
+    </div>
+    <p class="lead" style="margin-bottom:26px" data-i18n="res_lead">フォームは「リクエスト予約」です。送信後、店舗からの電話またはメールでのご連絡をもって予約確定となります。お急ぎの場合はお電話（06-4950-9995）が確実です。</p>
+
+    <!--
+      フォーム送信先の設定ポイント:
+      正式運用では action を Formspree 等のエンドポイントに差し替える。
+      例) <form action="https://formspree.io/f/xxxxxxxx" method="POST">
+      差し替え後、このデモ用スクリプトの preventDefault を外すこと。
+      手順の詳細は「フォームシステム導入ガイド」参照。
+    -->
+    <form class="form-card" id="reserveForm" action="https://formspree.io/f/XXXXXXX" method="POST">
+      <div class="f-grid">
+        <div>
+          <label class="flabel" for="f-name"><span data-i18n="f_name">お名前</span> <span class="req">*</span></label>
+          <input id="f-name" name="name" type="text" required autocomplete="name">
+        </div>
+        <div>
+          <label class="flabel" for="f-tel"><span data-i18n="f_tel">電話番号</span> <span class="req">*</span></label>
+          <input id="f-tel" name="tel" type="tel" required autocomplete="tel">
+        </div>
+        <div class="full">
+          <label class="flabel" for="f-email"><span data-i18n="f_email">メールアドレス</span></label>
+          <input id="f-email" name="email" type="email" autocomplete="email">
+        </div>
+        <div>
+          <label class="flabel" for="f-date"><span data-i18n="f_date">ご来店日</span> <span class="req">*</span></label>
+          <input id="f-date" name="date" type="date" required>
+        </div>
+        <div>
+          <label class="flabel" for="f-time"><span data-i18n="f_time">ご来店時間</span> <span class="req">*</span></label>
+          <input id="f-time" name="time" type="time" required>
+        </div>
+        <div>
+          <label class="flabel" for="f-guests"><span data-i18n="f_guests">人数</span> <span class="req">*</span></label>
+          <select id="f-guests" name="guests" required>
+            <option value="">—</option>
+            <option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option>
+            <option value="5">5</option><option value="6">6</option><option value="7">7</option><option value="8">8</option>
+            <option value="9-15">9〜15</option><option value="16-30">16〜30</option><option value="31+">31〜</option>
+          </select>
+        </div>
+        <div>
+          <label class="flabel" for="f-course"><span data-i18n="f_course">コース</span></label>
+          <select id="f-course" name="course">
+            <option value="seat" data-i18n="c_seat">席のみ</option>
+            <option value="3500" data-i18n="c_3500">3,500円コース</option>
+            <option value="5000" data-i18n="c_5000">5,000円コース</option>
+            <option value="7500" data-i18n="c_7500">7,500円コース</option>
+            <option value="consult" data-i18n="c_consult">宴会・貸切の相談</option>
+          </select>
+        </div>
+        <div class="full">
+          <label class="flabel" for="f-req"><span data-i18n="f_req">ご要望・アレルギー等</span></label>
+          <textarea id="f-req" name="requests"></textarea>
+        </div>
+      </div>
+      <p class="note" style="margin:14px 0" data-i18n="res_note">営業時間・キャンセル条件は店舗へお問い合わせください。</p>
+      <div style="text-align:center">
+        <p class="note" data-i18n="form_unavailable">フォームは準備中です。お電話でお問い合わせください。</p><button class="btn" type="submit" disabled style="min-width:240px;opacity:.5" data-i18n="f_submit">予約リクエストを送る</button>
+      </div>
+      <div class="confirm-box" id="confirmBox">
+        <h3 data-i18n="cf_h">（デモ）リクエスト内容の確認</h3>
+        <dl id="confirmList"></dl>
+        <p class="note" style="margin-top:10px" data-i18n="cf_note">これはサンプル表示です。正式版では、この内容が店舗のメールに届きます。</p>
+      </div>
+    </form>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="fname">縁 <span style="color:var(--gold)">EN</span></div>
+    <div class="foot-links">
+      <a href="recruit.html" data-i18n="nav_recruit">採用情報</a><a href="https://www.instagram.com/en.chinese.osaka" target="_blank" rel="noopener">Instagram</a>
+      <a href="https://tabelog.com/osaka/A2701/A270202/27146844/" target="_blank" rel="noopener" data-i18n="foot_tabelog">食べログ</a>
+      <a href="tel:+81649509995">06-4950-9995</a>
+    </div>
+    <p class="note" style="color:#a68f6d">〒542-0071 大阪府大阪市中央区道頓堀1-10-5 白亜ビル B1F</p>
+    <p class="note" style="color:#a68f6d;margin-top:6px">© En Chinese Dining, Dotonbori, Osaka.</p>
+  </div>
+</footer>
+
+<script>
+/* ================= i18n ================= */
+const T = {
+  zh: { nav_recruit:"招聘信息", form_unavailable:"表单正在准备中，请致电咨询。", video_title:"视频中的縁", video_intro:"通过视频了解我们的餐厅与美食。",
+    brand_sub:"中华餐厅 ・ 道顿堀", nav_reserve:"预约",
+    hero_kicker:"道顿堀 ・ 难波", hero_title:"缘（EN）中华餐厅",
+    hero_sub:"藏在道顿堀地下的老上海风情。由来自上海、来日42年的店主，为您呈上地道的中国南北佳肴。",
+    hero_btn_reserve:"在线预约", hero_btn_tel:"电话 06-4950-9995",
+    chip_access:"难波站步行约2分钟", chip_seats:"50席・有包间", chip_course:"宴会套餐 3,500日元起", chip_lang:"提供中文・English 菜单",
+    about_h:"跨越海洋的「缘」",
+    about_p1:"就在大阪松竹座对面，白亚大楼地下一层。穿过砖砌拱门、走下楼梯，爵士乐流淌、老上海气息扑面而来的雅致空间便展现在眼前。",
+    about_p2:"店主彭飞来自上海，来日已有42年。由地道厨师掌勺，以上海菜为中心，汇集广东、四川等中国各地风味，用新鲜食材做到价格亲民。店内共有50个座位，另有可容纳8位的桌席包间。",
+    about_p3:"店内备有英文、简体中文、繁体中文菜单，也有会说中文的店员，海外客人也可安心光临。",
+    menu_h:"套餐与推荐", tax_in:"（含税）", tax_in2:"（含税）",
+    course1_h:"超值套餐", course1_p:"前菜三拼、猪排骨汤、大厨拿手虾料理、糖醋里脊、上海风味排骨，再到宁波芝麻汤圆收尾。分量十足，是最受欢迎的宴会套餐。",
+    course2_h:"豪华全套餐", course2_p:"上海腐竹结与红烧肉开场，滋补炖汤、虾仁白菜、广式砂锅牛腩，再到广东点心，一场味觉之旅。",
+    ala_h:"单点人气", ala_price:"口水鸡 ¥1,180 ／ 麻婆豆腐 ¥980",
+    ala_p:"手工点心与广东早茶同样丰富，还有核桃馒头（一笼两个 ¥1,000）等甜点心，单点、套餐都可享用。",
+    menu_note:"※ 另有 7,500 日元套餐。价格均为含税价，菜单内容随季节调整。",
+    event_h:"美食与文化沙龙",
+    event_p:"「缘」不只是一家吃饭的店。中国黄酒品鉴会、店主彭飞的迷你讲座与烹饪课、音乐晚餐秀……我们定期举办品味美食与文化的活动。最新消息请见 Instagram。",
+    event_btn:"查看 Instagram",
+    space_h:"宴会与包场咨询",
+    space_p:"圆桌、沙发席等多种座位，从家庭聚餐到公司宴会、迎送会都能承接。另有可容纳8位的桌席包间（帘子隔断）。人数较多的咨询，欢迎通过预约表单或电话联系。",
+    space_note:"全席禁烟／免费Wi-Fi／欢迎带孩子",
+    info_h:"店铺信息・交通",
+    t_name_h:"店名", t_name:"缘（EN）中华餐厅",
+    t_hours_h:"营业时间", t_hours:"营业时间请致电或查看店铺页面确认。",
+    t_addr_h:"地址", t_map:"在 Google 地图中查看",
+    t_access_h:"交通", t_access:"大阪地铁难波站 15B 出口步行约1分钟（松竹座对面，章鱼烧「くくる」隔壁大楼地下一层）",
+    t_tel_h:"电话", t_seats_h:"座位", t_seats:"50席（圆桌・沙发席／桌席包间 〜8位）",
+    t_pay_h:"支付", t_pay:"信用卡（VISA / Master / AMEX / Diners / JCB）、电子货币、PayPay、支付宝、微信支付",
+    res_h:"预约表单", demo_badge:"样例展示",
+    res_lead:"本表单为「预约申请」。提交后，店铺会通过电话或邮件与您确认，收到确认才算预约成功。着急时请直接打电话（06-4950-9995）更稳妥。",
+    f_name:"姓名", f_tel:"电话号码", f_email:"邮箱", f_date:"到店日期", f_time:"到店时间", f_guests:"人数", f_course:"套餐",
+    c_seat:"只订座位", c_3500:"3,500日元套餐", c_5000:"5,000日元套餐", c_7500:"7,500日元套餐", c_consult:"咨询宴会・包场",
+    f_req:"特殊需求・过敏等", res_note:"营业时间和取消条件请向店铺确认。",
+    f_submit:"提交预约申请",
+    cf_h:"（演示）申请内容确认", cf_note:"这是样例展示。正式版中，这些内容会发送到店铺邮箱。",
+    foot_tabelog:"Tabelog 食べログ"
+  },
+  en: { nav_recruit:"Careers", form_unavailable:"The form is being prepared. Please call us instead.", video_title:"Discover EN", video_intro:"Explore our restaurant and dishes on video.",
+    brand_sub:"Chinese Dining ・ Dotonbori", nav_reserve:"Reserve",
+    hero_kicker:"Dotonbori ・ Namba", hero_title:"EN Chinese Dining",
+    hero_sub:"An Old-Shanghai hideaway beneath Dotonbori. Authentic Chinese regional cuisine by a Shanghai-born owner who has called Japan home for 42 years.",
+    hero_btn_reserve:"Book a table", hero_btn_tel:"Call 06-4950-9995",
+    chip_access:"2 min from Namba Sta.", chip_seats:"50 seats ・ Private room", chip_course:"Banquet courses from ¥3,500", chip_lang:"English & Chinese menus",
+    about_h:"A Bond Across the Sea",
+    about_p1:"Right in front of the Osaka Shochikuza theatre, on B1F of the Hakua Building. Pass under the brick arch and down the stairs, and a calm, jazz-filled space scented with old Shanghai opens up before you.",
+    about_p2:"The owner, Peng Fei, is from Shanghai and has lived in Japan for 42 years. Our chefs serve Shanghai cuisine at the core, with Cantonese, Sichuan and other regional flavours, using fresh ingredients at honest prices. The restaurant has 50 seats, plus a table private room for up to 8.",
+    about_p3:"Menus are available in English, Simplified and Traditional Chinese, and Chinese-speaking staff are on hand, so overseas guests can dine with ease.",
+    menu_h:"Courses & Favourites", tax_in:"(tax incl.)", tax_in2:"(tax incl.)",
+    course1_h:"Value Course", course1_p:"Three appetisers, pork spare-rib soup, the chef's prawn dish, sweet-and-sour pork, Shanghai-style spare ribs and Ningbo sesame dumplings to finish. Generous and perfect for banquets — our most popular course.",
+    course2_h:"Luxury Full Course", course2_p:"Shanghai yuba knots and braised pork belly, nourishing soups, prawns with Chinese cabbage, Cantonese clay-pot beef brisket and Cantonese dim sum — a true feast.",
+    ala_h:"À la carte favourites", ala_price:"Mouth-watering chicken ¥1,180 ／ Mapo tofu ¥980",
+    ala_p:"Handmade dim sum and Cantonese yum cha are also popular, down to sweet walnut buns (¥1,000 for two). Enjoy them à la carte or as part of a course.",
+    menu_note:"* A ¥7,500 course is also available. All prices include tax. Menus change with the seasons.",
+    event_h:"A Salon of Food & Culture",
+    event_p:"EN is more than a place to eat. We regularly host Chinese huangjiu pairing evenings, mini-lectures and cooking classes by owner Peng Fei, and live-music dinner shows. See Instagram for the latest schedule.",
+    event_btn:"See Instagram",
+    space_h:"Banquets & Private Hire",
+    space_p:"Round tables and sofa seats for everything from family gatherings to company banquets and welcome/farewell parties, plus a curtained table private room for up to 8. For larger groups, just ask via the reservation form or by phone.",
+    space_note:"Non-smoking throughout / Free Wi-Fi / Children welcome",
+    info_h:"Information & Access",
+    t_name_h:"Name", t_name:"EN Chinese Dining (縁)",
+    t_hours_h:"Hours", t_hours:"Please call or check the restaurant listing for current hours.",
+    t_addr_h:"Address", t_map:"View on Google Maps",
+    t_access_h:"Access", t_access:"1 min walk from Exit 15B, Namba Station (Osaka Metro) — B1F of the building next to Takoya Dotonbori Kukuru, opposite the Shochikuza theatre",
+    t_tel_h:"Phone", t_seats_h:"Seats", t_seats:"50 seats (round tables & sofas / private room for up to 8)",
+    t_pay_h:"Payment", t_pay:"Credit cards (VISA / Master / AMEX / Diners / JCB), e-money, PayPay, Alipay, WeChat Pay",
+    res_h:"Reservation Form", demo_badge:"Sample",
+    res_lead:"This form sends a reservation request. Your booking is confirmed once the restaurant contacts you by phone or email. If you are in a hurry, please call 06-4950-9995.",
+    f_name:"Name", f_tel:"Phone", f_email:"Email", f_date:"Date", f_time:"Time", f_guests:"Guests", f_course:"Course",
+    c_seat:"Seat only", c_3500:"¥3,500 course", c_5000:"¥5,000 course", c_7500:"¥7,500 course", c_consult:"Banquet / private hire enquiry",
+    f_req:"Requests / allergies", res_note:"Please contact the restaurant about opening hours and cancellation terms.",
+    f_submit:"Send reservation request",
+    cf_h:"(Demo) Your request", cf_note:"This is a sample view. On the live site, these details are emailed to the restaurant.",
+    foot_tabelog:"Tabelog"
+  }
+};
+const jaSnapshot = {};
+document.querySelectorAll('[data-i18n]').forEach(el=>{ jaSnapshot[el.dataset.i18n] = el.innerHTML; });
+function setLang(lang){
+  document.querySelectorAll('[data-i18n]').forEach(el=>{
+    const key = el.dataset.i18n;
+    if(lang==='ja'){ el.innerHTML = jaSnapshot[key]; }
+    else if(T[lang] && T[lang][key]){ el.innerHTML = T[lang][key]; }
+  });
+  document.querySelectorAll('.lang-btns button').forEach(b=>b.classList.toggle('active', b.dataset.lang===lang));
+  document.documentElement.lang = lang==='zh' ? 'zh-CN' : lang;
+  try { localStorage.setItem('en-site-lang',lang); } catch (_) {}
+}
+document.querySelectorAll('.lang-btns button').forEach(b=>{
+  b.addEventListener('click', ()=>setLang(b.dataset.lang));
+});
+
+try { const saved=localStorage.getItem('en-site-lang'); if(['ja','zh','en'].includes(saved)) setLang(saved); } catch (_) {}
+// TODO: Replace these with actual 11-character YouTube video IDs (up to three).
+const VIDEO_IDS = [];
+const videoList = document.getElementById('videoList');
+VIDEO_IDS.filter(id => /^[A-Za-z0-9_-]{11}$/.test(id)).slice(0,3).forEach(id => {
+  const button=document.createElement('button'); button.type='button'; button.className='card'; button.style.cssText='position:relative;cursor:pointer;aspect-ratio:16/9;width:100%;border:0';
+  button.setAttribute('aria-label','Play YouTube video');
+  const image=document.createElement('img'); image.src='https://i.ytimg.com/vi/'+id+'/hqdefault.jpg'; image.alt=''; image.style.cssText='width:100%;height:100%;object-fit:cover';
+  const play=document.createElement('span'); play.textContent='▶'; play.style.cssText='position:absolute;inset:0;display:grid;place-items:center;color:white;font-size:48px;text-shadow:0 2px 8px #000'; button.append(image,play);
+  button.addEventListener('click',()=>{const frame=document.createElement('iframe'); frame.src='https://www.youtube-nocookie.com/embed/'+id+'?autoplay=1'; frame.title='YouTube video'; frame.allow='autoplay; encrypted-media; picture-in-picture'; frame.allowFullscreen=true; frame.style.cssText='width:100%;aspect-ratio:16/9;border:0'; button.replaceWith(frame)}); videoList.append(button);
+});
+if(videoList.children.length) document.getElementById('videos').hidden=false;
+// TODO: Replace the Formspree endpoint, verify delivery, then enable the submit button.
+/* ================= reservation form ================= */
+const reservationForm=document.getElementById('reserveForm');
+reservationForm.addEventListener('submit', e => {
+  if (reservationForm.action.includes('XXXXXXX')) { e.preventDefault(); }
+});
+const dateInput=document.getElementById('f-date');
+const today=new Date(); dateInput.min=[today.getFullYear(),String(today.getMonth()+1).padStart(2,'0'),String(today.getDate()).padStart(2,'0')].join('-');
+</script>
+</body>
+</html>
